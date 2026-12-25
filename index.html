@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearCounter — Deaf-first service counter</title>
+<style>body{font-family:system-ui;margin:0;background:#0b1220;color:#fff}main{max-width:1100px;margin:auto;padding:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:#16213a;border-radius:16px;padding:20px}video{width:100%;border-radius:12px;background:#000}
+.big{font-size:42px;line-height:1.2;min-height:110px}button{font-size:20px;padding:14px 18px;margin:6px;border-radius:12px;border:0;cursor:pointer}
+.primary{background:#ffd166}.reply{background:#2a3a5f;color:#fff}.note{opacity:.85}</style></head><body><main>
+<h1>ClearCounter</h1><p class="note">Sign to the camera. Translation appears in large type. This app does not store video. Camera starts only when you tap Start.</p>
+<div class="grid"><section class="card"><h2>Customer (signing)</h2><video id="cam" autoplay muted playsinline></video>
+<p><button class="primary" id="start">Start camera</button><button id="demo">Offline demo</button></p>
+<p><input id="clip" type="url" value="https://www.sign-speak.com/slr_ios.mp4" placeholder="Consented ASL clip URL (.mp4)" style="width:100%;font-size:18px;padding:12px;border-radius:10px;border:0" aria-label="ASL clip URL">
+<button class="primary" id="translate">Translate clip (Sign-Speak IRIS 5)</button></p>
+<p class="note" id="status">Demo mode works without camera or API credit. Live translation runs server-side; mock results are always labeled.</p></section>
+<section class="card"><h2>Translation</h2><div class="big" id="out" aria-live="polite">—</div><p id="conf"></p>
+<button id="confirm">✓ Confirm understood</button><button id="retry">↺ Please repeat</button>
+<h2>Staff replies (tap to show large)</h2><div id="replies"></div></section></div></main>
+<script>
+const out=document.getElementById('out'),conf=document.getElementById('conf'),statusEl=document.getElementById('status');
+const replies=['Your total is 42 dollars.','Please wait about 10 minutes.','May I see your ID?','Your prescription is ready.','Counter 3, please.'];
+const box=document.getElementById('replies');
+replies.forEach(t=>{const b=document.createElement('button');b.className='reply';b.textContent=t;
+b.onclick=()=>{out.textContent=t;conf.textContent='Staff reply';speechSynthesis?.speak(new SpeechSynthesisUtterance(t))};box.append(b)});
+document.getElementById('demo').onclick=()=>{out.textContent='I need to refill my prescription, please.';conf.textContent='Demo transcript · confidence 94% · please confirm'};
+document.getElementById('translate').onclick=async()=>{const url=document.getElementById('clip').value.trim();
+statusEl.textContent='Translating…';try{const r=await fetch('/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({video_url:url})});
+const d=await r.json();out.textContent=d.text||'—';
+conf.textContent=(d.demo?'MOCK — not live · ':'Live IRIS 5 · ')+(d.confidence!=null?'confidence '+Math.round(d.confidence*100)+'% · ':'')+'please confirm'+(d.live_error?' · live error: '+d.live_error:'');
+statusEl.textContent=d.demo?'Mock fallback shown (labeled).':'Live translation received.';}
+catch(e){statusEl.textContent='Translation failed: '+e.message+' — offline demo still works.'}};
+document.getElementById('confirm').onclick=()=>conf.textContent='Confirmed ✓';
+document.getElementById('retry').onclick=()=>{out.textContent='—';conf.textContent='Please sign again, slower.'};
+document.getElementById('start').onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+document.getElementById('cam').srcObject=s;statusEl.textContent='Camera on. Live translation requires the Sign-Speak API proxy (server.py) with portal credentials.';
+}catch(e){statusEl.textContent='Camera unavailable: '+e.message+' — offline demo still works.'}};
+</script></body></html>
