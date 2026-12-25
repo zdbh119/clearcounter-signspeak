@@ -30,7 +30,8 @@ Credit budget: 400 credits; Glance post-production ≈0.5 credit/min — cap liv
 - [x] Live translation official clip → evidence/LIVE-EVIDENCE.md (conf 0.9778)
 - [x] Judge link deployed GitHub Pages (static demo) + public repo; live verified locally via helper, /api/health 200
 - [ ] Optional Option A live host (Render/HF Space) — needs Tony enter key as host secret via browser
-- [ ] Record ≤3min demo per script, public link
+- [x] Demo video rendered demo/clearcounter-demo.mp4 (96s, captioned slides incl. live evidence; silent)
+- [ ] Upload demo to public YouTube/Vimeo (browser — parent), paste link in form
 - [x] Public repo push, secret scan clean
 - [ ] Record demo, submit form (browser/login final step — parent), save receipt
 - [ ] Watch Muse mailbox ~Jan 5: winner affidavit may be due within 1 business day; W-8BEN if wins
