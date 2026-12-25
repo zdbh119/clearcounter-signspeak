@@ -21,14 +21,16 @@ Status 2026-12-25: registered Tony Yue / zdbh119@muse.ai / Hong Kong; $100 / 400
 
 ## Deployment plan (free, judge-accessible through Jan 5)
 Option A (preferred): any free Python host (Render/Railway/Fly free tier) — start `python3 server.py`, env `PORT` (auto), `CLEARCOUNTER_LIVE=1`, `SIGN_SPEAK_API_KEY` set in host secret store only (never repo). Health check `/api/health`.
-Option B: GitHub Pages static index.html + mock only, with repo run instructions for live. Weaker: judges can't test live.
+Option B DONE 2026-12-25: public repo https://github.com/zdbh119/clearcounter-signspeak + judge page https://zdbh119.github.io/clearcounter-signspeak/ (static: offline demo + UI; live needs server.py run per README or Option A host with SIGN_SPEAK_API_KEY secret entered by Tony in host settings — never repo/chat). Live evidence in repo evidence/LIVE-EVIDENCE.md.
 Either way: public repo (server.py, index.html, README, SUBMISSION.md; no keys), demo video public YouTube/Vimeo, submission form before deadline — entry is final once submitted, so live verified; still label mock fallback honestly.
 Credit budget: 400 credits; Glance post-production ≈0.5 credit/min — cap live tests/demo to a few short clips, far under budget. No card, no recharge.
 
 ## Remaining checklist
 - [x] Re-store v1 key → custom.signspeak2, GET /v1/models 200
 - [x] Live translation official clip → evidence/LIVE-EVIDENCE.md (conf 0.9778)
-- [ ] Deploy judge link, verify /api/health + mock + live from public URL
+- [x] Judge link deployed GitHub Pages (static demo) + public repo; live verified locally via helper, /api/health 200
+- [ ] Optional Option A live host (Render/HF Space) — needs Tony enter key as host secret via browser
 - [ ] Record ≤3min demo per script, public link
-- [ ] Public repo push (check no secrets), submit form, save receipt
+- [x] Public repo push, secret scan clean
+- [ ] Record demo, submit form (browser/login final step — parent), save receipt
 - [ ] Watch Muse mailbox ~Jan 5: winner affidavit may be due within 1 business day; W-8BEN if wins
